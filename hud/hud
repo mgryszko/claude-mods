@@ -155,11 +155,13 @@ function contextLine(input, barWidth, labelWidth) {
   const native = percentOf(window.used_percentage);
   const percent = native !== null && native > 0 ? native : size > 0 ? percentOf((tokens / size) * 100) : 0;
   const color = contextColor(percent);
+  const ofWindow = size > 0 && tokens > 0 ? percentOf((tokens / size) * 100) : null;
+  const full = ofWindow !== null && ofWindow !== percent ? ` ${dim(`(${ofWindow}%)`)}` : '';
   const breakdown =
     percent >= 85 && window.current_usage
       ? dim(` (in: ${formatTokens(usage.input_tokens ?? 0)}, cache: ${formatTokens((usage.cache_creation_input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0))})`)
       : '';
-  return `${dim(padTo(CONTEXT_ICON, labelWidth))} ${bar(percent, barWidth, color)} ${paint(`${percent}%`, color)}${breakdown}`;
+  return `${dim(padTo(CONTEXT_ICON, labelWidth))} ${bar(percent, barWidth, color)} ${paint(`${percent}%`, color)}${full}${breakdown}`;
 }
 
 function usageLine(input, barWidth, labelWidth, now) {

@@ -91,11 +91,13 @@ It is not the original plugin: its layout, colours and thresholds come from clau
 
 ```
 [Opus 5.5 ◑ high] │ airup-data git:(main*) ⎇ wt-demo │ session-name
-🧠 █████░░░░░ 45% │ 5h ███░░░░░░░ 25% (↻ 1h 30m) | 7️⃣ ████████░░ 80% (↻ 3d 11h)
+🧠 █████░░░░░ 45% (18%) │ 5h ███░░░░░░░ 25% (↻ 1h 30m) | 7️⃣ ████████░░ 80% (↻ 3d 11h)
 ```
 
 The first line shows the model, the effort, the directory, the git branch (`*` when it has changes), the worktree and the session name.
 The second shows the context window (🧠), the 5-hour usage window and the weekly one (7️⃣), each with the time until it resets (↻).
+The context bar and its first figure count towards auto-compaction, as Claude Code reports them.
+When the model's window is larger than that, as with a 1 million token window, the share of the whole window follows in parentheses.
 They use claude-hud's colours: context turns yellow at 70% and red at 85%, usage turns magenta at 75% and red at 90%.
 On a narrow terminal the three bars stack on their own lines.
 

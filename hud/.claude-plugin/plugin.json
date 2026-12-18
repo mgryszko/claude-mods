@@ -1,1 +1,1 @@
-{ "name": "hud", "version": "0.1.0", "description": "A cut-down claude-hud status line: model, effort, directory, git, worktree, session name, context and usage bars" }
+{ "name": "hud", "version": "0.2.0", "description": "A cut-down claude-hud status line: model, effort, directory, git, worktree, session name, context and usage bars" }
