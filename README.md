@@ -6,6 +6,7 @@ Mods for Claude Code: small plugins that hook into the terminal UI and the promp
 | --- | --- |
 | `voice-cleanup` | Cleans up prompts dictated with voice mode using a Claude Haiku model, before they reach the main model |
 | `turn-separator` | Separates question and answer blocks in the transcript with a line and coloured bars |
+| `hud` | A cut-down [claude-hud](https://github.com/jarrodwatts/claude-hud) status line; it needs one line in your settings, see [hud](#hud) |
 
 ## Install
 
@@ -82,6 +83,40 @@ If Haiku fails or takes longer than 8 seconds, the original prompt goes through 
 Draws a dim line above each prompt you send, a blue bar beside your questions and a green bar beside Claude's answers.
 The last message of each turn, Claude's recap of what it did, gets an amber bar instead of a green one, so it stands out from the steps before it.
 Copying a selection in fullscreen mode leaves the bars out of the clipboard.
+
+## hud
+
+A cut-down port of Jarrod Watts' [claude-hud](https://github.com/jarrodwatts/claude-hud) status line, showing only what I look at.
+It is not the original plugin: its layout, colours and thresholds come from claude-hud's code, under the MIT licence in `hud/LICENSE`.
+
+```
+[Opus 5.5 ◑ high] │ airup-data git:(main*) ⎇ wt-demo │ session-name
+🧠 █████░░░░░ 45% │ 5h ███░░░░░░░ 25% (↻ 1h 30m) | 7️⃣ ████████░░ 80% (↻ 3d 11h)
+```
+
+The first line shows the model, the effort, the directory, the git branch (`*` when it has changes), the worktree and the session name.
+The second shows the context window (🧠), the 5-hour usage window and the weekly one (7️⃣), each with the time until it resets (↻).
+They use claude-hud's colours: context turns yellow at 70% and red at 85%, usage turns magenta at 75% and red at 90%.
+On a narrow terminal the three bars stack on their own lines.
+
+It needs Node.js. Install it like a mod:
+
+```
+/plugin install hud --marketplace mgryszko/claude-mods
+```
+
+A plugin can't set the status line itself, so point it at the installed copy in your `~/.claude/settings.json`.
+The command picks the newest installed version, so `claude plugin update hud@claude-mods` takes effect without editing it:
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "bash \"$(ls -d ~/.claude/plugins/cache/claude-mods/hud/*/ | sort -V | tail -1)statusline\"",
+  "refreshInterval": 5
+}
+```
+
+The icons are constants at the top of `hud/hud`: `RESET_ICON`, `WEEK_ICON` and `CONTEXT_ICON`.
 
 ## Development
 

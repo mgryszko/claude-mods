@@ -1,0 +1,10 @@
+#!/bin/bash
+# Runs hud as the Claude Code status line, sized to the terminal width.
+
+cols=${COLUMNS:-}
+case "$cols" in ""|*[!0-9]*) cols=$(stty size 2>/dev/null </dev/tty | awk '{print $2}');; esac
+case "$cols" in ""|*[!0-9]*) cols=120;; esac
+export COLUMNS=$(( cols > 4 ? cols - 4 : 1 ))
+
+node=$(command -v node || echo /opt/homebrew/bin/node)
+exec "$node" "$(dirname "$0")/hud" 2>/dev/null
